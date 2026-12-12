@@ -7,8 +7,9 @@ export const profile = {
     { label: 'Open to relocate', color: 'green' },
   ],
   linkedin: 'https://www.linkedin.com/in/xrevollo',
-  summary:
-    'Full stack developer with an eye for design and aesthetics, and strong project management skills that help teams run efficiently and deliver results. Collaborative, bilingual (English/Spanish), and open to relocation.',
+  github: 'https://github.com/AlejoOrtega',
+  about:
+    'Full stack developer with an eye for design and strong project management skills. I build React and TypeScript front ends backed by Node, Rails and Python, and I work directly with customers in Agile sprints to turn requests into shipped features. Bilingual in English and Spanish.',
 }
 
 export const skills: Record<string, string[]> = {
@@ -18,7 +19,14 @@ export const skills: Record<string, string[]> = {
   Certifications: ['AWS Cloud Practitioner'],
 }
 
-export type Job = { role: string; company: string; place: string; dates: string; bullets: string[] }
+export type Job = {
+  role: string
+  company: string
+  place: string
+  dates: string
+  bullets: string[]
+  short?: string // when set, the card starts collapsed and shows this one line
+}
 
 export const jobs: Job[] = [
   {
@@ -51,10 +59,12 @@ export const jobs: Job[] = [
   },
   {
     role: 'Registrar', company: 'Allen Medical Staffing (NewYork-Presbyterian)', place: 'New York, NY', dates: '09/2021 – 03/2022',
-    bullets: ['Audited patient admission paperwork for compliance and helped improve registration procedures.'],
+    short: 'Audited patient admission paperwork for compliance and helped improve registration procedures.',
+    bullets: [],
   },
   {
     role: 'Full Stack Developer', company: 'Diabetrics', place: 'Barranquilla, Colombia', dates: '12/2019 – 09/2020',
+    short: 'Built React Native features, including photo data capture with Microsoft Computer Vision and Bluetooth medical device integration.',
     bullets: [
       'Captured data from photos using the Microsoft Computer Vision API within React Native.',
       'Worked with a team of 8 engineers to connect a medical device to the app over Bluetooth.',
@@ -64,6 +74,7 @@ export const jobs: Job[] = [
   },
   {
     role: 'Systems Engineer Intern', company: 'Diabetrics', place: 'Barranquilla, Colombia', dates: '06/2019 – 12/2019',
+    short: 'Automated budget reporting with VBA (60% shorter) and built a Power BI dashboard on SQL Server.',
     bullets: [
       'Automated budget reporting with VBA, cutting the process duration by 60%.',
       'Built a Power BI dashboard on SQL Server for diabetes statistics.',
