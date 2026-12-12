@@ -1,5 +1,40 @@
 import { useEffect, useState } from 'react'
-import { profile, skills, jobs, education, projects } from './data'
+import { profile, skills, jobs, education, projects, type Job } from './data'
+
+const ICONS = {
+  linkedin: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+  github: 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+}
+
+function Icon({ name }: { name: keyof typeof ICONS }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+      <path d={ICONS[name]} />
+    </svg>
+  )
+}
+
+function JobCard({ job }: { job: Job }) {
+  const [open, setOpen] = useState(false)
+  const collapsible = job.short !== undefined
+  const showBullets = !collapsible || open
+  return (
+    <article className="card">
+      <div className="row">
+        <h4>{job.role} · {job.company}</h4>
+        <span className="muted">{job.dates}</span>
+      </div>
+      <p className="muted">{job.place}</p>
+      {collapsible && !open && <p>{job.short}</p>}
+      {showBullets && job.bullets.length > 0 && <ul>{job.bullets.map(b => <li key={b}>{b}</li>)}</ul>}
+      {collapsible && job.bullets.length > 0 && (
+        <button className="link-btn" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+          {open ? 'Show less' : 'Show more'}
+        </button>
+      )}
+    </article>
+  )
+}
 
 export default function App() {
   const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
@@ -9,37 +44,57 @@ export default function App() {
       <nav className="nav">
         <span className="brand">{profile.tagline}</span>
         <div className="links">
-          <a href="#experience">Experience</a>{projects.length > 0 && <a href="#projects">Projects</a>}<a href="#skills">Skills</a><a href="#education">Education</a>
+          <a href="#about">About</a>
+          {projects.length > 0 && <a href="#projects">Projects</a>}
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
           <button onClick={() => setDark(d => !d)} aria-label="Toggle theme">{dark ? '☀️' : '🌙'}</button>
         </div>
       </nav>
-      <header className="hero">
-        <div className="hero-top">
-          <img className="avatar" src={`${import.meta.env.BASE_URL}headshot.jpg`} alt="Portrait of Alejandro Ortega" width={160} height={160} />
-          <div>
-        <h1>{profile.name}</h1>
-        <h2>{profile.title}</h2>
+      <div className="layout">
+        <aside className="sidebar">
+          <header className="identity">
+            <img className="avatar" src={`${import.meta.env.BASE_URL}headshot.jpg`} alt="Portrait of Alejandro Ortega" width={160} height={160} />
+            <div className="identity-text">
+              <h1>{profile.name}</h1>
+              <h2>{profile.title}</h2>
+              <div className="chips tags">{profile.tags.map(t => <span className={`chip chip-${t.color}`} key={t.label}>{t.label}</span>)}</div>
+              <div className="btns">
+                <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" />LinkedIn</a>
+                <a className="btn btn-outline" href={profile.github} target="_blank" rel="noreferrer"><Icon name="github" />GitHub</a>
+              </div>
+            </div>
+          </header>
+          <div className="details">
+            <section id="skills">
+              <h3>Skills</h3>
+              {Object.entries(skills).map(([k, v]) => (
+                <div className="skill-group" key={k}>
+                  <h4>{k}</h4>
+                  <div className="chips">{v.map(s => <span className="chip" key={s}>{s}</span>)}</div>
+                </div>
+              ))}
+            </section>
+            <section id="education">
+              <h3>Education</h3>
+              {education.map(e => (
+                <div className="edu" key={e.school}>
+                  <h4>{e.school}</h4>
+                  <p>{e.detail}</p>
+                  <p className="muted">{e.dates}</p>
+                </div>
+              ))}
+            </section>
           </div>
-        </div>
-        <div className="chips tags">{profile.tags.map(t => <span className={`chip chip-${t.color}`} key={t.label}>{t.label}</span>)}</div>
-        <p className="summary">{profile.summary}</p>
-        <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-      </header>
-      <main>
-        <section id="experience">
-          <h3>Experience</h3>
-          {jobs.map(j => (
-            <article className="card" key={j.role + j.dates}>
-              <div className="row"><h4>{j.role} · {j.company}</h4><span className="muted">{j.dates}</span></div>
-              <p className="muted">{j.place}</p>
-              <ul>{j.bullets.map(b => <li key={b}>{b}</li>)}</ul>
-            </article>
-          ))}
-        </section>
-        {projects.length > 0 && (
-          <section id="projects">
-            <h3>Projects</h3>
-            <div className="grid">
+        </aside>
+        <main className="content">
+          <section id="about">
+            <h3>About</h3>
+            <p className="about">{profile.about}</p>
+          </section>
+          {projects.length > 0 && (
+            <section id="projects">
+              <h3>Projects</h3>
               {projects.map(p => (
                 <article className="card project" key={p.name}>
                   {p.image && <img src={`${import.meta.env.BASE_URL}${p.image}`} alt={`${p.name} screenshot`} loading="lazy" />}
@@ -56,28 +111,14 @@ export default function App() {
                   <div className="chips">{p.tech.map(t => <span className="chip" key={t}>{t}</span>)}</div>
                 </article>
               ))}
-            </div>
+            </section>
+          )}
+          <section id="experience">
+            <h3>Experience</h3>
+            {jobs.map(j => <JobCard job={j} key={j.role + j.company + j.dates} />)}
           </section>
-        )}
-        <section id="skills">
-          <h3>Skills</h3>
-          <div className="grid">
-            {Object.entries(skills).map(([k, v]) => (
-              <div className="card" key={k}><h4>{k}</h4>
-                <div className="chips">{v.map(s => <span className="chip" key={s}>{s}</span>)}</div></div>
-            ))}
-          </div>
-        </section>
-        <section id="education">
-          <h3>Education</h3>
-          {education.map(e => (
-            <article className="card" key={e.school}>
-              <div className="row"><h4>{e.school}</h4><span className="muted">{e.dates}</span></div>
-              <p>{e.detail}</p>
-            </article>
-          ))}
-        </section>
-      </main>
+        </main>
+      </div>
       <footer>© {new Date().getFullYear()} {profile.name}</footer>
     </>
   )
