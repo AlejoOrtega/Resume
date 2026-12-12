@@ -91,7 +91,7 @@ export default function App() {
               <h3>Education</h3>
               {education.map(e => (
                 <div className="edu" key={e.school}>
-                  <h4>{e.school}</h4>
+                  <h4>{e.url ? <a href={e.url} target="_blank" rel="noreferrer">{e.school}</a> : e.school}</h4>
                   <p>{e.detail}</p>
                   <p className="muted">{e.dates}</p>
                 </div>

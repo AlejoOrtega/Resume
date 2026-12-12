@@ -83,7 +83,7 @@ export const jobs: Job[] = [
 ]
 
 export const education = [
-  { school: 'Flatiron School', detail: 'Software Engineering (Ruby on Rails and JavaScript)', dates: '04/2022 – 07/2022' },
+  { school: 'Flatiron School', url: 'https://flatironschool.com/', detail: 'Software Engineering (Ruby on Rails and JavaScript)', dates: '04/2022 – 07/2022' },
   { school: 'Universidad del Norte', detail: 'B.S., Systems Engineering / Computer Science', dates: '01/2015 – 03/2020' },
 ]
 

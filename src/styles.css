@@ -80,3 +80,4 @@ h3{font-size:1.4rem;margin:0 0 .8rem;border-bottom:2px solid var(--accent);displ
 footer{text-align:center;color:var(--muted);padding:2rem 1rem 3rem}
 @media print{.nav,.btn,.link-btn{display:none}.sidebar{position:static;display:block}}
 .icon{flex-shrink:0}
+.edu h4 a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}.edu h4 a:hover{color:var(--accent)}
