@@ -22,9 +22,9 @@ a{color:var(--accent)}
 }
 
 /* Topographic map background (contour lines drawn in src/topo.svg, tinted with the accent color) */
-.topo{position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--accent);opacity:.22;
+.topo{position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--accent);opacity:.13;
   -webkit-mask:url(./topo.svg) center/cover no-repeat;mask:url(./topo.svg) center/cover no-repeat}
-[data-theme=dark] .topo{opacity:.26}
+[data-theme=dark] .topo{opacity:.16}
 .layout,footer{position:relative;z-index:1}
 
 /* Layout: single column by default (phone), two columns on desktop */
