@@ -115,8 +115,20 @@ export type Project = {
   image?: string // path under /public, e.g. 'projects/my-app.jpg'
 }
 
-// Add projects here. The Projects section only appears once this list has entries.
+// Add projects here, newest first. The Projects section only appears once this list has entries.
 export const projects: Project[] = [
+  {
+    name: 'Fly',
+    subtitle: 'Real-Time Collaborative Document Editor',
+    role: 'In development',
+    dates: 'Dec 2026 – Present',
+    tech: ['Next.js', 'TipTap', 'Yjs', 'Hocuspocus', 'PostgreSQL', 'Gotenberg', 'PDF.js', 'Docker'],
+    bullets: [
+      'Built a real-time collaborative document editor (Next.js, TipTap, Yjs, Hocuspocus, PostgreSQL) with conflict-free concurrent editing.',
+      'Designed server-enforced section locking with automatic release on disconnect or 5 minutes of inactivity, covered by automated tests.',
+      'Built an HTML-to-PDF export pipeline (Gotenberg, headless Chromium) with a PDF.js preview, and containerized the stack with Docker Compose.',
+    ],
+  },
   {
     name: 'Neru',
     subtitle: 'Personal Finance App',
@@ -131,18 +143,6 @@ export const projects: Project[] = [
       "Added multi-currency accounts with automatic daily exchange rates from an external API, plus recurring bills, two-level category budgets and a customizable dashboard of widgets.",
       "Kept the app fast by syncing only changed records and keeping account balances as running totals instead of stored fields.",
       "Set up CI/CD with GitHub Actions: automatic deploys to Firebase Hosting on merge and a preview link for every pull request, covered by about 100 automated tests.",
-    ],
-  },
-  {
-    name: 'Fly',
-    subtitle: 'Real-Time Collaborative Document Editor',
-    role: 'In development',
-    dates: 'Dec 2026 – Present',
-    tech: ['Next.js', 'TipTap', 'Yjs', 'Hocuspocus', 'PostgreSQL', 'Gotenberg', 'PDF.js', 'Docker'],
-    bullets: [
-      'Built a real-time collaborative document editor (Next.js, TipTap, Yjs, Hocuspocus, PostgreSQL) with conflict-free concurrent editing.',
-      'Designed server-enforced section locking with automatic release on disconnect or 5 minutes of inactivity, covered by automated tests.',
-      'Built an HTML-to-PDF export pipeline (Gotenberg, headless Chromium) with a PDF.js preview, and containerized the stack with Docker Compose.',
     ],
   },
 ]
