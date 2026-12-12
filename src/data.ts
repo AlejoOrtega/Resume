@@ -19,6 +19,13 @@ export const techCategory: Record<string, string> = {
   Dart: 'Frontend',
   Firebase: 'Backend',
   'GitHub Actions': 'Tools & Practices',
+  'Next.js': 'Frontend',
+  TipTap: 'Frontend',
+  'PDF.js': 'Frontend',
+  Yjs: 'Backend',
+  Hocuspocus: 'Backend',
+  Gotenberg: 'Backend',
+  Docker: 'Tools & Practices',
 }
 
 export const baseSkills: Record<string, string[]> = {
@@ -108,8 +115,20 @@ export type Project = {
   image?: string // path under /public, e.g. 'projects/my-app.jpg'
 }
 
-// Add projects here. The Projects section only appears once this list has entries.
+// Add projects here, newest first. The Projects section only appears once this list has entries.
 export const projects: Project[] = [
+  {
+    name: 'Fly',
+    subtitle: 'Real-Time Collaborative Document Editor',
+    role: 'In development',
+    dates: 'Dec 2026 – Present',
+    tech: ['Next.js', 'TipTap', 'Yjs', 'Hocuspocus', 'PostgreSQL', 'Gotenberg', 'PDF.js', 'Docker'],
+    bullets: [
+      'Built a real-time collaborative document editor (Next.js, TipTap, Yjs, Hocuspocus, PostgreSQL) with conflict-free concurrent editing.',
+      'Designed server-enforced section locking with automatic release on disconnect or 5 minutes of inactivity, covered by automated tests.',
+      'Built an HTML-to-PDF export pipeline (Gotenberg, headless Chromium) with a PDF.js preview, and containerized the stack with Docker Compose.',
+    ],
+  },
   {
     name: 'Neru',
     subtitle: 'Personal Finance App',
