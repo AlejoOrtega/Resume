@@ -75,8 +75,8 @@ export default function App() {
       <nav className="nav">
         <span className="brand">{profile.tagline}<small className="build" title="Build version">v {__BUILD_ID__}</small></span>
         <div className="btns">
-          <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /><span className="btn-label">LinkedIn</span></a>
-          <a className="btn btn-outline" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /><span className="btn-label">GitHub</span></a>
+          <a className="btn btn-linkedin" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /><span className="btn-label">LinkedIn</span></a>
+          <a className="btn btn-outline btn-github" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /><span className="btn-label">GitHub</span></a>
         </div>
         <div className="links">
           <a href="#about">About</a>
