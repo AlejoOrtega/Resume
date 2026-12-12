@@ -1,0 +1,25 @@
+:root{--bg:#f7f8fa;--fg:#1c2330;--muted:#667085;--card:#fff;--accent:#4f46e5;--border:#e4e7ec}
+[data-theme=dark]{--bg:#0f1420;--fg:#e8ecf3;--muted:#98a2b3;--card:#171e2e;--accent:#8b87ff;--border:#263045}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--border);z-index:5}
+.brand{font-weight:700}.links{display:flex;gap:1rem;align-items:center}
+.links a{color:var(--fg);text-decoration:none}.links a:hover{color:var(--accent)}
+.links button{background:none;border:1px solid var(--border);border-radius:8px;padding:.2rem .5rem;cursor:pointer}
+.hero{max-width:820px;margin:0 auto;padding:4rem 1.5rem 2rem}
+.eyebrow{color:var(--accent);font-weight:600;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);margin:.2rem 0}
+h2{font-weight:500;color:var(--muted);margin:0 0 1rem}
+.summary{max-width:60ch}
+.btn{display:inline-block;margin-top:.5rem;padding:.6rem 1.2rem;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none}
+main{max-width:820px;margin:0 auto;padding:0 1.5rem}
+section{padding-top:2rem}h3{font-size:1.5rem;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:.2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem;margin:1rem 0}
+.card h4{margin:0}.card p{margin:.2rem 0}.card ul{margin:.5rem 0 0;padding-left:1.2rem}.card li{margin:.3rem 0}
+.row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.grid .card{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.chip{font-size:.85rem;padding:.2rem .6rem;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:3rem 1rem}
+@media print{.nav,.btn{display:none}}
