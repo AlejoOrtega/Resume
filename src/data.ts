@@ -1,0 +1,73 @@
+export const profile = {
+  name: 'Alejandro Ortega',
+  title: 'Full Stack Developer | Project Manager',
+  location: 'Tampa, FL',
+  linkedin: 'https://www.linkedin.com/in/xrevollo',
+  summary:
+    'Full stack developer with an eye for design and aesthetics, and strong project management skills that help teams run efficiently and deliver results. Collaborative, bilingual (English/Spanish), and open to relocation.',
+}
+
+export const skills: Record<string, string[]> = {
+  Frontend: ['React', 'TypeScript', 'JavaScript (ES6)', 'Redux', 'React Native', 'HTML', 'CSS', 'Material UI'],
+  Backend: ['Node.js', 'Ruby on Rails', 'Python', 'Groovy', 'REST APIs', 'PostgreSQL'],
+  'Tools & Practices': ['Git', 'Jest', 'Figma', 'Jira', 'Confluence', 'Agile'],
+  Certifications: ['AWS Cloud Practitioner'],
+}
+
+export type Job = { role: string; company: string; place: string; dates: string; bullets: string[] }
+
+export const jobs: Job[] = [
+  {
+    role: 'Project Manager', company: 'Eidosmedia', place: 'New York, NY', dates: '01/2026 – Present',
+    bullets: [
+      'Delivered weekly project status reports to stakeholders, turning complex metrics and milestones into actionable insights and keeping delivery timelines aligned.',
+      'Worked with the customer in Agile sprints tracked in Jira and Confluence, prioritizing requests against business objectives.',
+      'Identified bottlenecks and resource gaps early and escalated blockers to senior leadership to keep momentum.',
+      'Owned the enhancement pipeline from initial intake to deployment, with transparent visibility for all stakeholders.',
+    ],
+  },
+  {
+    role: 'Application Specialist', company: 'Eidosmedia', place: 'New York, NY', dates: '10/2022 – 12/2025',
+    bullets: [
+      'Built and deployed React + TypeScript micro frontends to improve usability across projects.',
+      'Integrated CMS REST APIs and built REST API endpoints on a Groovy server.',
+      'Automated backend tasks with Groovy and Python, cutting manual work by 30%.',
+      'Wrote unit tests with Jest and Spock, reaching 80%+ code coverage, and performed code reviews.',
+      'Upgraded a legacy React 16 codebase to React 19, improving performance and maintainability.',
+      'Used Redux to build scalable front-end architectures and streamline complex data flows.',
+    ],
+  },
+  {
+    role: 'Full Stack Developer', company: 'Cipher Investments', place: 'Remote', dates: '01/2022 – 04/2024',
+    bullets: [
+      'Built an investor-education website with a React front end and a Rails REST API backed by PostgreSQL.',
+      'Used Material UI components for an intuitive interface, working with a designer on UX/UI.',
+      'Deployed a Node.js Discord bot on Heroku that sends real-time, formatted trading signals.',
+    ],
+  },
+  {
+    role: 'Registrar', company: 'Allen Medical Staffing (NewYork-Presbyterian)', place: 'New York, NY', dates: '09/2021 – 03/2022',
+    bullets: ['Audited patient admission paperwork for compliance and helped improve registration procedures.'],
+  },
+  {
+    role: 'Full Stack Developer', company: 'Diabetrics', place: 'Barranquilla, Colombia', dates: '12/2019 – 09/2020',
+    bullets: [
+      'Captured data from photos using the Microsoft Computer Vision API within React Native.',
+      'Worked with a team of 8 engineers to connect a medical device to the app over Bluetooth.',
+      'Debugged and improved app speed and functionality by 20%.',
+      'Designed UI in Figma and Adobe XD consistent with the platform.',
+    ],
+  },
+  {
+    role: 'Systems Engineer Intern', company: 'Diabetrics', place: 'Barranquilla, Colombia', dates: '06/2019 – 12/2019',
+    bullets: [
+      'Automated budget reporting with VBA, cutting the process duration by 60%.',
+      'Built a Power BI dashboard on SQL Server for diabetes statistics.',
+    ],
+  },
+]
+
+export const education = [
+  { school: 'Flatiron School', detail: 'Software Engineering (Ruby on Rails and JavaScript)', dates: '04/2022 – 07/2022' },
+  { school: 'Universidad del Norte', detail: 'B.S., Systems Engineering / Computer Science', dates: '01/2015 – 03/2020' },
+]
