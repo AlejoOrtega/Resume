@@ -43,6 +43,10 @@ export default function App() {
     <>
       <nav className="nav">
         <span className="brand">{profile.tagline}</span>
+        <div className="btns">
+          <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /><span className="btn-label">LinkedIn</span></a>
+          <a className="btn btn-outline" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /><span className="btn-label">GitHub</span></a>
+        </div>
         <div className="links">
           <a href="#about">About</a>
           {projects.length > 0 && <a href="#projects">Projects</a>}
@@ -59,10 +63,6 @@ export default function App() {
               <h1>{profile.name}</h1>
               <h2>{profile.title}</h2>
               <div className="chips tags">{profile.tags.map(t => <span className={`chip chip-${t.color}`} key={t.label}>{t.label}</span>)}</div>
-              <div className="btns">
-                <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" />LinkedIn</a>
-                <a className="btn btn-outline" href={profile.github} target="_blank" rel="noreferrer"><Icon name="github" />GitHub</a>
-              </div>
             </div>
           </header>
           <div className="details">
