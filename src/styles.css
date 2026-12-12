@@ -18,7 +18,7 @@ a{color:var(--accent)}
   .nav{padding:.6rem 1rem;grid-template-columns:1fr auto auto;grid-template-areas:'brand btns links'}
   .links a{display:none}.links{justify-content:flex-end}
   .nav{gap:.4rem}.brand{font-size:.8rem;white-space:nowrap}
-  .btn-label{display:none}.nav .btn{padding:.35rem .55rem}.links button{padding:.2rem .4rem}
+  .btn-label{display:none}.nav .btn{padding:.35rem .55rem}.links button{padding:.2rem .4rem;margin-left:8px}
 }
 
 /* Layout: single column by default (phone), two columns on desktop */
