@@ -36,7 +36,7 @@ function SkillChip({ name }: { name: string }) {
   const icon = skillIcons[name]
   if (!icon) return <span className="chip">{name}</span>
   return (
-    <span className="chip chip-brand" style={{ '--brand': icon.color } as React.CSSProperties}>
+    <span className="chip chip-brand" style={{ '--brand': icon.color, ...(icon.darkColor && { '--brand-dark': icon.darkColor }) } as React.CSSProperties}>
       <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d={icon.path} /></svg>
       {name}
     </span>
@@ -84,6 +84,7 @@ export default function App() {
           <button onClick={() => setDark(d => !d)} aria-label="Toggle theme">{dark ? '☀️' : '🌙'}</button>
         </div>
       </nav>
+      <div className="topo" aria-hidden="true" />
       <div className="layout">
         <aside className="sidebar">
           <header className="identity">
