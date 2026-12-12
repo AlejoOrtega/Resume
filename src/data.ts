@@ -1,5 +1,6 @@
 export const profile = {
   name: 'Alejandro Ortega',
+  tagline: 'Ready to build. Ready to ship.',
   title: 'Full Stack Developer | Project Manager',
   tags: [
     { label: 'US Citizen', color: 'blue' },
