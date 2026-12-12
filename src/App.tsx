@@ -17,12 +17,11 @@ export default function App() {
         <div className="hero-top">
           <img className="avatar" src={`${import.meta.env.BASE_URL}headshot.jpg`} alt="Portrait of Alejandro Ortega" width={160} height={160} />
           <div>
-        <p className="eyebrow">{profile.location}</p>
         <h1>{profile.name}</h1>
         <h2>{profile.title}</h2>
           </div>
         </div>
-        <div className="chips tags">{profile.tags.map(t => <span className="chip" key={t}>{t}</span>)}</div>
+        <div className="chips tags">{profile.tags.map(t => <span className={`chip chip-${t.color}`} key={t.label}>{t.label}</span>)}</div>
         <p className="summary">{profile.summary}</p>
         <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </header>

@@ -1,8 +1,10 @@
 export const profile = {
   name: 'Alejandro Ortega',
   title: 'Full Stack Developer | Project Manager',
-  location: 'Tampa, FL',
-  tags: ['US Citizen', 'Open to relocate'],
+  tags: [
+    { label: 'US Citizen', color: 'blue' },
+    { label: 'Open to relocate', color: 'green' },
+  ],
   linkedin: 'https://www.linkedin.com/in/xrevollo',
   summary:
     'Full stack developer with an eye for design and aesthetics, and strong project management skills that help teams run efficiently and deliver results. Collaborative, bilingual (English/Spanish), and open to relocation.',
