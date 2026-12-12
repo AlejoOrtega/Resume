@@ -7,7 +7,7 @@ export const profile = {
     { label: 'Open to relocate', color: 'green' },
   ],
   linkedin: 'https://www.linkedin.com/in/xrevollo',
-  github: 'https://github.com/AlejoOrtega',
+  github: 'https://github.com/xortega100',
   about:
     'Full stack developer with an eye for design and strong project management skills. I build React and TypeScript front ends backed by Node, Rails and Python, and I work directly with customers in Agile sprints to turn requests into shipped features. Bilingual in English and Spanish.',
 }
