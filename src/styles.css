@@ -14,7 +14,12 @@ a{color:var(--accent)}
   .nav{grid-template-columns:1fr auto;grid-template-areas:'brand btns' 'links links'}
   .brand{grid-area:brand}.btns{grid-area:btns}.links{grid-area:links;justify-content:flex-start}
 }
-@media(max-width:520px){.nav{padding:.6rem 1rem}.links{gap:.8rem;font-size:.95rem}.btn-label{display:none}.btn{padding:.45rem .6rem}}
+@media(max-width:520px){
+  .nav{padding:.6rem 1rem;grid-template-columns:1fr auto auto;grid-template-areas:'brand btns links'}
+  .links a{display:none}.links{justify-content:flex-end}
+  .nav{gap:.4rem}.brand{font-size:.8rem;white-space:nowrap}
+  .btn-label{display:none}.nav .btn{padding:.35rem .55rem}.links button{padding:.2rem .4rem}
+}
 
 /* Layout: single column by default (phone), two columns on desktop */
 .layout{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem 0;display:flex;flex-direction:column;gap:1.5rem}
