@@ -29,3 +29,6 @@ footer{text-align:center;color:var(--muted);padding:3rem 1rem}
 .chip-blue{background:#dbeafe;color:#1d4ed8}.chip-green{background:#dcfce7;color:#15803d}
 [data-theme=dark] .chip-blue{background:#1e3a8a;color:#bfdbfe}[data-theme=dark] .chip-green{background:#14532d;color:#bbf7d0}
 .hero-top h1{margin:0 0 .25rem;line-height:1.1}.hero-top>div{display:flex;flex-direction:column;justify-content:center}
+#projects .grid{grid-template-columns:1fr}.project .chips{margin:.8rem 0 0}.project-links{margin:.8rem 0 0}
+.project img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:.7rem}.project-links{display:flex;gap:1rem}.project-links a{color:var(--accent);text-decoration:none}.project-links a:hover{text-decoration:underline}
+.project-title{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}.project-title a{color:var(--accent);text-decoration:none;font-size:.95rem}.project-title a:hover{text-decoration:underline}
