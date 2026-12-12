@@ -7,7 +7,7 @@ export default function App() {
   return (
     <>
       <nav className="nav">
-        <span className="brand">{profile.name}</span>
+        <span className="brand">{profile.tagline}</span>
         <div className="links">
           <a href="#experience">Experience</a>{projects.length > 0 && <a href="#projects">Projects</a>}<a href="#skills">Skills</a><a href="#education">Education</a>
           <button onClick={() => setDark(d => !d)} aria-label="Toggle theme">{dark ? '☀️' : '🌙'}</button>
