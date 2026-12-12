@@ -43,14 +43,17 @@ export default function App() {
               {projects.map(p => (
                 <article className="card project" key={p.name}>
                   {p.image && <img src={`${import.meta.env.BASE_URL}${p.image}`} alt={`${p.name} screenshot`} loading="lazy" />}
-                  <h4>{p.name}</h4>
-                  <p>{p.description}</p>
+                  <div className="row">
+                    <div className="project-title">
+                      <h4>{p.name}{p.subtitle && `: ${p.subtitle}`}</h4>
+                      {p.links?.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+                    </div>
+                    {p.dates && <span className="muted">{p.dates}</span>}
+                  </div>
+                  {p.role && <p className="muted">{p.role}</p>}
+                  {p.description && <p>{p.description}</p>}
+                  {p.bullets && <ul>{p.bullets.map(b => <li key={b}>{b}</li>)}</ul>}
                   <div className="chips">{p.tech.map(t => <span className="chip" key={t}>{t}</span>)}</div>
-                  {p.links && (
-                    <p className="project-links">
-                      {p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
-                    </p>
-                  )}
                 </article>
               ))}
             </div>

@@ -77,11 +77,32 @@ export const education = [
 
 export type Project = {
   name: string
-  description: string
+  subtitle?: string
+  role?: string
+  dates?: string
+  description?: string
+  bullets?: string[]
   tech: string[]
   links?: { label: string; url: string }[]
   image?: string // path under /public, e.g. 'projects/my-app.jpg'
 }
 
 // Add projects here. The Projects section only appears once this list has entries.
-export const projects: Project[] = []
+export const projects: Project[] = [
+  {
+    name: 'Neru',
+    subtitle: 'Personal Finance App',
+    role: 'Creator & Developer',
+    dates: 'Nov 2026 – Present',
+    tech: ['Flutter', 'Dart', 'Firebase (Auth, Firestore, Storage, Hosting)', 'Python', 'GitHub Actions'],
+    links: [{ label: 'useneru.com', url: 'https://useneru.com' }],
+    bullets: [
+      "Built and launched a cross-platform personal finance app that runs on Windows, web and mobile from a single Flutter codebase, with live sync across devices through Firestore.",
+      "Designed a multi-user data model with shared dashboards, email invites and edit or view-only roles. Firestore and Storage security rules enforce the roles, and 31 emulator test cases cover them.",
+      "Wrote a Python ETL pipeline that migrated about 2,600 transactions from a legacy app's Excel export. The import writes in batches, shows its progress, and can be re-run safely without creating duplicates.",
+      "Added multi-currency accounts with automatic daily exchange rates from an external API, plus recurring bills, two-level category budgets and a customizable dashboard of widgets.",
+      "Kept the app fast by syncing only changed records and keeping account balances as running totals instead of stored fields.",
+      "Set up CI/CD with GitHub Actions: automatic deploys to Firebase Hosting on merge and a preview link for every pull request, covered by about 100 automated tests.",
+    ],
+  },
+]
