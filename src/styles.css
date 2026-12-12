@@ -40,6 +40,8 @@ h2{font-weight:500;color:var(--muted);margin:.3rem 0 .8rem;font-size:1.05rem}
 @media(min-width:520px) and (max-width:899px){.identity{flex-direction:row;align-items:center;gap:1.5rem}.avatar{width:160px;height:160px}}
 @media(min-width:900px){.avatar{width:180px;height:180px;align-self:center}.identity{text-align:center}.identity .chips{justify-content:center}h1{font-size:1.85rem;white-space:nowrap}}
 
+@media(max-width:519px){.identity{align-items:center;text-align:center}.identity .chips{justify-content:center}}
+
 /* Sections and cards */
 section{margin-bottom:2rem}
 h3{font-size:1.4rem;margin:0 0 .8rem;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:.2rem}
