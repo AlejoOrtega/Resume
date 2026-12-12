@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { profile, skills, jobs, education, projects, type Job } from './data'
+import { profile, baseSkills, techCategory, jobs, education, projects, type Job } from './data'
 import { skillIcons } from './skillIcons'
 
 const ICONS = {
@@ -14,6 +14,23 @@ function Icon({ name }: { name: keyof typeof ICONS }) {
     </svg>
   )
 }
+
+// Skills = base skills plus every technology used in a project, so the two always stay in sync.
+function buildSkills(): Record<string, string[]> {
+  const result: Record<string, string[]> = {}
+  for (const [cat, list] of Object.entries(baseSkills)) result[cat] = [...list]
+  const known = new Set(Object.values(result).flat())
+  for (const p of projects) {
+    for (const t of p.tech) {
+      if (known.has(t)) continue
+      known.add(t)
+      const cat = techCategory[t] ?? 'Other'
+      ;(result[cat] ??= []).push(t)
+    }
+  }
+  return result
+}
+const skills = buildSkills()
 
 function SkillChip({ name }: { name: string }) {
   const icon = skillIcons[name]
@@ -120,7 +137,7 @@ export default function App() {
                   {p.role && <p className="muted">{p.role}</p>}
                   {p.description && <p>{p.description}</p>}
                   {p.bullets && <ul>{p.bullets.map(b => <li key={b}>{b}</li>)}</ul>}
-                  <div className="chips">{p.tech.map(t => <span className="chip" key={t}>{t}</span>)}</div>
+                  <div className="chips">{p.tech.map(t => <SkillChip name={t} key={t} />)}</div>
                 </article>
               ))}
             </section>

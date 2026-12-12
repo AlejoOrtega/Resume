@@ -12,7 +12,16 @@ export const profile = {
     'Full stack developer with an eye for design and strong project management skills. I build React and TypeScript front ends backed by Node, Rails and Python, and I work directly with customers in Agile sprints to turn requests into shipped features. Bilingual in English and Spanish.',
 }
 
-export const skills: Record<string, string[]> = {
+// Technologies listed on a project that aren't already in `baseSkills` are added to Skills automatically,
+// in the category given here (default: 'Other'). Add an entry when you list a new technology on a project.
+export const techCategory: Record<string, string> = {
+  Flutter: 'Frontend',
+  Dart: 'Frontend',
+  Firebase: 'Backend',
+  'GitHub Actions': 'Tools & Practices',
+}
+
+export const baseSkills: Record<string, string[]> = {
   Frontend: ['React', 'TypeScript', 'JavaScript (ES6)', 'Redux', 'React Native', 'HTML', 'CSS', 'Material UI'],
   Backend: ['Node.js', 'Ruby on Rails', 'Python', 'Groovy', 'REST APIs', 'PostgreSQL'],
   'Tools & Practices': ['Git', 'Jest', 'Figma', 'Jira', 'Confluence', 'Agile'],
@@ -106,7 +115,7 @@ export const projects: Project[] = [
     subtitle: 'Personal Finance App',
     role: 'Creator & Developer',
     dates: 'Nov 2026 – Present',
-    tech: ['Flutter', 'Dart', 'Firebase (Auth, Firestore, Storage, Hosting)', 'Python', 'GitHub Actions'],
+    tech: ['Flutter', 'Dart', 'Firebase', 'Python', 'GitHub Actions'],
     links: [{ label: 'useneru.com', url: 'https://useneru.com' }],
     bullets: [
       "Built and launched a cross-platform personal finance app that runs on Windows, web and mobile from a single Flutter codebase, with live sync across devices through Firestore.",
