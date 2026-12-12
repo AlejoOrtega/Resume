@@ -71,3 +71,14 @@ export const education = [
   { school: 'Flatiron School', detail: 'Software Engineering (Ruby on Rails and JavaScript)', dates: '04/2022 – 07/2022' },
   { school: 'Universidad del Norte', detail: 'B.S., Systems Engineering / Computer Science', dates: '01/2015 – 03/2020' },
 ]
+
+export type Project = {
+  name: string
+  description: string
+  tech: string[]
+  links?: { label: string; url: string }[]
+  image?: string // path under /public, e.g. 'projects/my-app.jpg'
+}
+
+// Add projects here. The Projects section only appears once this list has entries.
+export const projects: Project[] = []
