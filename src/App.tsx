@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { profile, skills, jobs, education } from './data'
+import { profile, skills, jobs, education, projects } from './data'
 
 export default function App() {
   const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
@@ -9,7 +9,7 @@ export default function App() {
       <nav className="nav">
         <span className="brand">{profile.name}</span>
         <div className="links">
-          <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
+          <a href="#experience">Experience</a>{projects.length > 0 && <a href="#projects">Projects</a>}<a href="#skills">Skills</a><a href="#education">Education</a>
           <button onClick={() => setDark(d => !d)} aria-label="Toggle theme">{dark ? '☀️' : '🌙'}</button>
         </div>
       </nav>
@@ -36,6 +36,26 @@ export default function App() {
             </article>
           ))}
         </section>
+        {projects.length > 0 && (
+          <section id="projects">
+            <h3>Projects</h3>
+            <div className="grid">
+              {projects.map(p => (
+                <article className="card project" key={p.name}>
+                  {p.image && <img src={`${import.meta.env.BASE_URL}${p.image}`} alt={`${p.name} screenshot`} loading="lazy" />}
+                  <h4>{p.name}</h4>
+                  <p>{p.description}</p>
+                  <div className="chips">{p.tech.map(t => <span className="chip" key={t}>{t}</span>)}</div>
+                  {p.links && (
+                    <p className="project-links">
+                      {p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         <section id="skills">
           <h3>Skills</h3>
           <div className="grid">
