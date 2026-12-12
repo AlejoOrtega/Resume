@@ -91,3 +91,10 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem 3rem}
 @media print{.topo{display:none}.nav,.btn,.link-btn{display:none}.sidebar{position:static;display:block}}
 .icon{flex-shrink:0}
 .edu h4 a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}.edu h4 a:hover{color:var(--accent)}
+
+.build{display:block;font-size:.65rem;font-weight:400;opacity:.55;letter-spacing:.03em}
+@media print{.build{display:none}}
+
+.btn-linkedin{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.btn.btn-github{background:#7c3aed;border-color:#7c3aed;color:#fff}
+[data-theme=dark] .btn.btn-github{background:#8b5cf6;border-color:#8b5cf6}
