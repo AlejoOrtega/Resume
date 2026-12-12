@@ -84,6 +84,11 @@ export default function App() {
           <button onClick={() => setDark(d => !d)} aria-label="Toggle theme">{dark ? '☀️' : '🌙'}</button>
         </div>
       </nav>
+      <svg className="mountains" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path className="ridge ridge-back" d="M0 400V250L120 190L200 230L330 120L450 210L560 160L700 250L820 140L930 220L1060 100L1180 200L1300 150L1440 230V400Z" />
+        <path className="ridge ridge-mid" d="M0 400V300L150 240L260 290L400 200L520 280L650 230L780 300L900 210L1030 290L1160 240L1300 300L1440 260V400Z" />
+        <path className="ridge ridge-front" d="M0 400V340L130 300L240 335L380 280L500 330L640 300L760 345L900 295L1020 335L1150 305L1290 340L1440 310V400Z" />
+      </svg>
       <div className="layout">
         <aside className="sidebar">
           <header className="identity">

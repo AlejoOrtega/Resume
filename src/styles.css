@@ -21,6 +21,13 @@ a{color:var(--accent)}
   .links button{padding:.2rem .4rem;margin-left:8px}
 }
 
+/* Mountain background */
+.mountains{position:fixed;left:0;right:0;bottom:0;width:100%;height:48vh;min-height:240px;pointer-events:none;z-index:0}
+.ridge{fill:var(--accent)}
+.ridge-back{opacity:.05}.ridge-mid{opacity:.08}.ridge-front{opacity:.11}
+[data-theme=dark] .ridge-back{opacity:.07}[data-theme=dark] .ridge-mid{opacity:.1}[data-theme=dark] .ridge-front{opacity:.14}
+.layout,footer{position:relative;z-index:1}
+
 /* Layout: single column by default (phone), two columns on desktop */
 .layout{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem 0;display:flex;flex-direction:column;gap:1.5rem}
 .sidebar{display:contents}
@@ -78,6 +85,6 @@ h3{font-size:1.4rem;margin:0 0 .8rem;border-bottom:2px solid var(--accent);displ
 .project-title a{color:var(--accent);text-decoration:none;font-size:.95rem}.project-title a:hover{text-decoration:underline}
 
 footer{text-align:center;color:var(--muted);padding:2rem 1rem 3rem}
-@media print{.nav,.btn,.link-btn{display:none}.sidebar{position:static;display:block}}
+@media print{.mountains{display:none}.nav,.btn,.link-btn{display:none}.sidebar{position:static;display:block}}
 .icon{flex-shrink:0}
 .edu h4 a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}.edu h4 a:hover{color:var(--accent)}
