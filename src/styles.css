@@ -1,5 +1,5 @@
-:root{--bg:#f7f8fa;--fg:#1c2330;--muted:#667085;--card:#fff;--accent:#4f46e5;--border:#e4e7ec}
-[data-theme=dark]{--bg:#0f1420;--fg:#e8ecf3;--muted:#98a2b3;--card:#171e2e;--accent:#8b87ff;--border:#263045}
+:root{--panel:rgba(255,255,255,.72);--bg:#f7f8fa;--fg:#1c2330;--muted:#667085;--card:#fff;--accent:#4f46e5;--border:#e4e7ec}
+[data-theme=dark]{--panel:rgba(0,0,0,.55);--bg:#0f1420;--fg:#e8ecf3;--muted:#98a2b3;--card:#171e2e;--accent:#8b87ff;--border:#263045}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
 a{color:var(--accent)}
@@ -37,6 +37,10 @@ a{color:var(--accent)}
   .identity,.content,.details{order:0}
   .details{margin-top:1.5rem}
 }
+
+/* Translucent panels keep text readable over the map */
+.identity,.details,.content{background:var(--panel);border-radius:16px;padding:1rem;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@media(min-width:900px){.identity,.details,.content{padding:1.5rem}}
 
 /* Identity */
 .identity{display:flex;flex-direction:column;gap:1rem}
