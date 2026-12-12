@@ -22,6 +22,7 @@ export default function App() {
         <h2>{profile.title}</h2>
           </div>
         </div>
+        <div className="chips tags">{profile.tags.map(t => <span className="chip" key={t}>{t}</span>)}</div>
         <p className="summary">{profile.summary}</p>
         <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </header>
