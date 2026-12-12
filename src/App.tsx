@@ -14,6 +14,7 @@ export default function App() {
         </div>
       </nav>
       <header className="hero">
+        <img className="avatar" src={`${import.meta.env.BASE_URL}headshot.jpg`} alt="Portrait of Alejandro Ortega" width={160} height={160} />
         <p className="eyebrow">{profile.location}</p>
         <h1>{profile.name}</h1>
         <h2>{profile.title}</h2>
